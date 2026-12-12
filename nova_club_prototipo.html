@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA CLUB — Trabaja · Vende · Gana</title>
+<style>
+:root{--ink:#171717;--muted:#77736f;--line:#e9e5e1;--paper:#fff;--soft:#f6f4f1;--champ:#c6a77d;--champ2:#ead9c5;--dark:#292725;--shadow:0 8px 28px rgba(35,29,24,.07)}
+*{box-sizing:border-box}button{font-family:inherit;color:inherit;-webkit-appearance:none;appearance:none}body{margin:0;background:#f2f0ed;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.app{max-width:440px;min-height:100vh;margin:auto;background:var(--paper);box-shadow:0 0 35px #00000012;padding-bottom:82px}
+header{height:76px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(12px);z-index:5}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#f2e6d8,#b38b5c);display:grid;place-items:center;color:white;font-weight:900;font-size:22px}.brand strong{font-size:18px;letter-spacing:.5px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.header-actions{display:flex;gap:15px;font-size:21px}
+main{padding:18px 18px 24px}.eyebrow{font-size:11px;letter-spacing:1.7px;color:#9b7954;font-weight:700;text-transform:uppercase}
+.hero{background:linear-gradient(115deg,#f5f1ed,#e7ddd2);border-radius:25px;padding:25px 22px;min-height:206px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"N";position:absolute;right:18px;bottom:-47px;font-size:210px;font-weight:900;color:#ffffff80;line-height:1}
+.hero h1{font-size:31px;line-height:1.04;margin:12px 0 10px;max-width:245px;position:relative;z-index:1}
+.hero p{font-size:14px;line-height:1.45;color:#514d49;max-width:220px;position:relative;z-index:1}
+.btn{border:0;border-radius:30px;padding:12px 18px;font-weight:700;font-size:14px;cursor:pointer}.btn-dark{background:var(--dark);color:white}.btn-light{background:white;border:1px solid var(--line);color:var(--ink)}.btn-champ{background:linear-gradient(110deg,#e9d7c2,#b9956d);color:#241d16}
+.hero .btn{position:relative;z-index:1;margin-top:5px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 2px 12px}.section-head h2{font-size:18px;margin:0}.section-head button{border:0;background:none;color:#8b6a47;font-weight:700}
+.shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.shortcut{border:1px solid var(--line);border-radius:18px;padding:14px 5px 12px;text-align:center;background:#fff;color:var(--dark);cursor:pointer;box-shadow:0 3px 10px #00000008}.shortcut .ico{color:#9b7954}.shortcut .ico{font-size:23px;display:block;margin-bottom:7px}.shortcut span:last-child{font-size:11px;font-weight:650}
+.panel{background:white;border:1px solid var(--line);border-radius:21px;padding:16px;margin-top:14px;box-shadow:var(--shadow)}
+.invite{display:flex;align-items:center;gap:14px;background:#f7f3ee}.gift{font-size:38px}.invite strong{display:block;font-size:15px}.invite p{margin:5px 0 10px;font-size:12px;color:var(--muted)}
+.wallet{display:flex;align-items:center;justify-content:space-between;gap:10px}.wallet .amount{font-size:25px;font-weight:800;margin-top:5px}.wallet small{color:var(--muted)}.wallet-actions{display:flex;flex-direction:column;gap:7px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.product{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}.product-art{height:112px;display:grid;place-items:center;background:linear-gradient(135deg,#f2efeb,#e6ded5);font-size:47px}.product-info{padding:11px}.product-info strong{font-size:13px}.product-info small{display:block;color:var(--muted);margin:5px 0 9px}.product-info button{width:100%;padding:9px}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--soft);border-radius:15px;padding:12px 8px;text-align:center}.stat b{font-size:20px;display:block}.stat small{color:var(--muted);font-size:11px}
+.task{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0;padding-bottom:0}.task-icon{width:42px;height:42px;border-radius:13px;background:#f2e9df;display:grid;place-items:center;font-size:20px}.task-info{flex:1}.task-info b{font-size:13px}.task-info small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.tag{font-size:10px;color:#806342;background:#f5eee6;padding:5px 8px;border-radius:20px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(440px,100%);display:grid;grid-template-columns:repeat(5,1fr);padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#ffffffef;backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:8}
+nav button{border:0;background:none;color:#777;font-size:10px;padding:5px 0;cursor:pointer}nav button b{display:block;font-size:20px;margin-bottom:3px;font-weight:500}nav button.active{color:#171717;font-weight:800}
+.access-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}.access-tab{border:1px solid var(--line);border-radius:24px;background:#fff;padding:11px 8px;color:var(--muted);font-weight:700}.access-tab.selected{background:var(--dark);color:#fff;border-color:var(--dark)}form label{display:block;font-size:12px;font-weight:700;margin:13px 0 6px}form input{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px 12px;font:inherit;font-size:14px;outline:none;background:#fff}form input:focus{border-color:var(--champ);box-shadow:0 0 0 3px #c6a77d22}.form-submit{width:100%;margin-top:20px}.auth-message{font-size:13px;line-height:1.5;color:#806342}
+.page{display:none}.page.active{display:block}.notice{font-size:11px;color:#77736f;line-height:1.5;margin:14px 3px}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px;background:var(--soft);border-radius:16px}
+.modal{display:none;position:fixed;inset:0;background:#0007;z-index:20;align-items:flex-end;justify-content:center}.modal.open{display:flex}.sheet{width:min(440px,100%);background:white;border-radius:24px 24px 0 0;padding:24px 20px 30px}.sheet h3{margin:0 0 8px}.sheet p{color:var(--muted);font-size:13px;line-height:1.5}.close{float:right;border:0;background:#f1efed;border-radius:50%;width:30px;height:30px;font-size:18px}
+@media(min-width:600px){body{padding:25px 0}.app{border-radius:28px;overflow:hidden;min-height:850px}nav{bottom:25px;border-radius:0 0 28px 28px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">N</div><div><strong>NOVA CLUB</strong><small>Trabaja · Vende · Gana</small></div></div><div class="header-actions"><span>⌕</span><span>♧</span></div></header>
+<main>
+<section id="inicio" class="page active">
+<div class="hero"><div class="eyebrow">Bienvenido a NOVA CLUB</div><h1>Descubre.<br>Promociona.<br>Crece.</h1><p>Explora productos y participa en campañas de promoción con condiciones claras.</p><button class="btn btn-champ" onclick="go('catalogo')">Ver catálogo&nbsp; →</button></div>
+<div class="section-head"><h2>Explora la plataforma</h2></div>
+<div class="shortcuts">
+<button class="shortcut" onclick="go('catalogo')"><span class="ico">♧</span><span>Catálogo</span></button>
+<button class="shortcut" onclick="go('tareas')"><span class="ico">☷</span><span>Tareas</span></button>
+<button class="shortcut" onclick="go('campanas')"><span class="ico">◉</span><span>Campañas</span></button>
+<button class="shortcut" onclick="go('referidos')"><span class="ico">♧</span><span>Referidos</span></button>
+</div>
+<div class="panel invite"><div class="gift">🎁</div><div><strong>Comparte NOVA CLUB</strong><p>Invita personas a conocer el catálogo y las campañas.</p><button class="btn btn-dark" onclick="go('referidos')">Ver mi enlace →</button></div></div>
+<div class="section-head"><h2>Productos destacados</h2><button onclick="go('catalogo')">Ver todos →</button></div>
+<div class="grid">
+<div class="product"><div class="product-art">🎧</div><div class="product-info"><strong>Audífonos inalámbricos</strong><small>Precio de referencia: $48.900 COP</small><button class="btn btn-light" onclick="details('Audífonos inalámbricos','Producto de muestra. El precio y la disponibilidad deben confirmarse con el proveedor antes de publicar.')">Ver producto</button></div></div>
+<div class="product"><div class="product-art">👜</div><div class="product-info"><strong>Bolso casual</strong><small>Precio de referencia: $56.900 COP</small><button class="btn btn-light" onclick="details('Bolso casual','Producto de muestra. El precio y la disponibilidad deben confirmarse con el proveedor antes de publicar.')">Ver producto</button></div></div>
+</div>
+<p class="notice">Prototipo de demostración: los productos, precios y cifras son ilustrativos. No hay ventas, saldos ni comisiones reales habilitados.</p>
+</section>
+<section id="catalogo" class="page">
+<div class="eyebrow">Descubre productos</div><div class="section-head"><h2>Catálogo</h2><span class="tag">Muestra</span></div>
+<div class="grid">
+<div class="product"><div class="product-art">🎧</div><div class="product-info"><strong>Audífonos inalámbricos</strong><small>$48.900 COP · Referencia</small><button class="btn btn-light" onclick="details('Audífonos inalámbricos','Falta validar proveedor, inventario, envío y precio final.')">Detalles</button></div></div>
+<div class="product"><div class="product-art">👜</div><div class="product-info"><strong>Bolso casual</strong><small>$56.900 COP · Referencia</small><button class="btn btn-light" onclick="details('Bolso casual','Falta validar proveedor, inventario, envío y precio final.')">Detalles</button></div></div>
+<div class="product"><div class="product-art">⌚</div><div class="product-info"><strong>Reloj inteligente</strong><small>$39.900 COP · Referencia</small><button class="btn btn-light" onclick="details('Reloj inteligente','Falta validar proveedor, inventario, envío y precio final.')">Detalles</button></div></div>
+<div class="product"><div class="product-art">💄</div><div class="product-info"><strong>Set de maquillaje</strong><small>$22.900 COP · Referencia</small><button class="btn btn-light" onclick="details('Set de maquillaje','Falta validar proveedor, inventario, envío y precio final.')">Detalles</button></div></div>
+</div>
+</section>
+<section id="tareas" class="page"><div class="eyebrow">Actividades verificables</div><div class="section-head"><h2>Tareas disponibles</h2></div><div class="panel">
+<div class="task"><div class="task-icon">🔎</div><div class="task-info"><b>Revisar información de un producto</b><small>Verificar descripción y datos del proveedor.</small></div><span class="tag">En diseño</span></div>
+<div class="task"><div class="task-icon">📣</div><div class="task-info"><b>Compartir una campaña autorizada</b><small>Publicar contenido aprobado y enviar evidencia.</small></div><span class="tag">En diseño</span></div>
+<div class="task"><div class="task-icon">🛍️</div><div class="task-info"><b>Referir una venta confirmada</b><small>Comisión solo cuando la venta sea válida y pagada.</small></div><span class="tag">En diseño</span></div>
+</div><p class="notice">Las tareas se habilitarán cuando exista una campaña real, presupuesto asignado, reglas de validación y pago definidos. No se cobrarán recargas para desbloquear trabajo.</p></section>
+<section id="campanas" class="page"><div class="eyebrow">Promociones activas</div><div class="section-head"><h2>Campañas</h2></div><div class="empty">Todavía no hay campañas publicadas.<br><br>Aquí aparecerán las promociones con producto, instrucciones, fechas, presupuesto y forma de remuneración.</div></section>
+<section id="referidos" class="page"><div class="eyebrow">Invitaciones</div><div class="section-head"><h2>Mis referidos</h2></div><div class="panel"><b>Tu enlace de invitación</b><p style="color:#777;font-size:13px">El enlace se generará cuando el registro de usuarios esté conectado.</p><button class="btn btn-light" onclick="details('Enlace de invitación','Esta función se conectará al sistema de registro en la siguiente etapa.')">Configurar enlace</button></div><p class="notice">Las invitaciones no generan pagos por sí solas. Cualquier incentivo futuro deberá tener reglas públicas y presupuesto propio.</p></section>
+<section id="ganancias" class="page"><div class="eyebrow">Resumen financiero</div><div class="section-head"><h2>Ganancias y billetera</h2></div><div class="panel wallet"><div><small>Saldo real disponible</small><div class="amount">$0 COP</div><small>Sin movimientos registrados</small></div><button class="btn btn-dark" onclick="details('Retiros','Los retiros se habilitarán cuando existan comisiones reales, verificadas y disponibles.')">Retiros</button></div><div class="panel"><b>Historial</b><div class="empty" style="margin-top:12px">Aún no tienes movimientos.</div></div><p class="notice">El saldo se actualizará únicamente con comisiones o pagos reales verificados. Esta versión no procesa dinero.</p></section>
+<section id="cuenta" class="page"><div class="eyebrow">Tu espacio</div><div class="section-head"><h2>Mi cuenta</h2></div><div class="panel" id="accountSummary"><b>Bienvenido a NOVA CLUB</b><p style="color:#777;font-size:13px">Crea tu cuenta para tener tu propio espacio en la plataforma.</p><button class="btn btn-champ" onclick="go('acceso');setAccessMode('register')">Crear cuenta</button> <button class="btn btn-dark" onclick="go('acceso');setAccessMode('login')">Iniciar sesión</button></div><div class="panel"><div class="task"><div class="task-icon">👤</div><div class="task-info"><b>Datos personales</b><small>Nombre, correo y teléfono</small></div><span>›</span></div><div class="task"><div class="task-icon">🔐</div><div class="task-info"><b>Seguridad</b><small>Contraseña y acceso</small></div><span>›</span></div><div class="task"><div class="task-icon">❔</div><div class="task-info"><b>Ayuda y soporte</b><small>Canales oficiales de atención</small></div><span>›</span></div></div></section>
+<section id="acceso" class="page"><div class="eyebrow">Únete a la comunidad</div><div class="section-head"><h2 id="accessTitle">Crear cuenta</h2></div><div class="panel"><div class="access-tabs"><button type="button" id="registerTab" class="access-tab selected" onclick="setAccessMode('register')">Registrarme</button><button type="button" id="loginTab" class="access-tab" onclick="setAccessMode('login')">Ya tengo cuenta</button></div><form id="registerForm" onsubmit="demoAuth(event,'register')"><label>Nombre completo</label><input required name="name" autocomplete="name" placeholder="Escribe tu nombre"><label>Correo electrónico</label><input required type="email" name="email" autocomplete="email" placeholder="tunombre@correo.com"><label>Número de teléfono</label><input required type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="Tu número de celular"><label>Contraseña</label><input required type="password" name="password" minlength="8" autocomplete="new-password" placeholder="Mínimo 8 caracteres"><label>Confirmar contraseña</label><input required type="password" name="confirm" minlength="8" autocomplete="new-password" placeholder="Repite tu contraseña"><button class="btn btn-champ form-submit" type="submit">Crear mi cuenta →</button></form><form id="loginForm" style="display:none" onsubmit="demoAuth(event,'login')"><label>Correo electrónico</label><input required type="email" name="email" autocomplete="email" placeholder="tunombre@correo.com"><label>Contraseña</label><input required type="password" name="password" autocomplete="current-password" placeholder="Tu contraseña"><button class="btn btn-dark form-submit" type="submit">Ingresar →</button></form><p class="notice">Esta es una vista de demostración. El registro y el acceso todavía no crean cuentas reales ni guardan contraseñas. Antes de abrirla al público conectaremos una autenticación segura y una base de datos.</p><div id="authMessage" class="auth-message" role="status" aria-live="polite"></div></div></section>
+</main>
+<nav>
+<button class="active" data-page="inicio" onclick="go('inicio')"><b>⌂</b>Inicio</button>
+<button data-page="catalogo" onclick="go('catalogo')"><b>⌕</b>Explorar</button>
+<button data-page="tareas" onclick="go('tareas')"><b>☷</b>Tareas</button>
+<button data-page="ganancias" onclick="go('ganancias')"><b>▥</b>Ganancias</button>
+<button data-page="cuenta" onclick="go('cuenta')"><b>♙</b>Mi cuenta</button>
+</nav>
+</div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><button class="close" onclick="closeModal()">×</button><h3 id="modalTitle"></h3><p id="modalText"></p><button class="btn btn-dark" onclick="closeModal()">Entendido</button></div></div>
+<script>
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+function details(title,txt){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=txt;document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function setAccessMode(mode){const registering=mode==='register';document.getElementById('accessTitle').textContent=registering?'Crear cuenta':'Iniciar sesión';document.getElementById('registerForm').style.display=registering?'block':'none';document.getElementById('loginForm').style.display=registering?'none':'block';document.getElementById('registerTab').classList.toggle('selected',registering);document.getElementById('loginTab').classList.toggle('selected',!registering);document.getElementById('authMessage').textContent=''}
+function demoAuth(event,mode){event.preventDefault();const form=event.currentTarget;const data=new FormData(form);const msg=document.getElementById('authMessage');if(mode==='register'&&data.get('password')!==data.get('confirm')){msg.textContent='Las contraseñas no coinciden. Verifícalas e inténtalo de nuevo.';return;}msg.textContent=mode==='register'?'La pantalla de registro está lista. Para crear cuentas reales falta conectar la autenticación segura.':'La pantalla de inicio de sesión está lista. Para validar el acceso falta conectar la autenticación segura.';}
+</script>
+</body></html>
