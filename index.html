@@ -32,6 +32,7 @@ nav button{border:0;background:none;color:#777;font-size:10px;padding:5px 0;curs
 .modal{display:none;position:fixed;inset:0;background:#0007;z-index:20;align-items:flex-end;justify-content:center}.modal.open{display:flex}.sheet{width:min(440px,100%);background:white;border-radius:24px 24px 0 0;padding:24px 20px 30px}.sheet h3{margin:0 0 8px}.sheet p{color:var(--muted);font-size:13px;line-height:1.5}.close{float:right;border:0;background:#f1efed;border-radius:50%;width:30px;height:30px;font-size:18px}
 @media(min-width:600px){body{padding:25px 0}.app{border-radius:28px;overflow:hidden;min-height:850px}nav{bottom:25px;border-radius:0 0 28px 28px}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="app">
@@ -72,7 +73,7 @@ nav button{border:0;background:none;color:#777;font-size:10px;padding:5px 0;curs
 <section id="referidos" class="page"><div class="eyebrow">Invitaciones</div><div class="section-head"><h2>Mis referidos</h2></div><div class="panel"><b>Tu enlace de invitación</b><p style="color:#777;font-size:13px">El enlace se generará cuando el registro de usuarios esté conectado.</p><button class="btn btn-light" onclick="details('Enlace de invitación','Esta función se conectará al sistema de registro en la siguiente etapa.')">Configurar enlace</button></div><p class="notice">Las invitaciones no generan pagos por sí solas. Cualquier incentivo futuro deberá tener reglas públicas y presupuesto propio.</p></section>
 <section id="ganancias" class="page"><div class="eyebrow">Resumen financiero</div><div class="section-head"><h2>Ganancias y billetera</h2></div><div class="panel wallet"><div><small>Saldo real disponible</small><div class="amount">$0 COP</div><small>Sin movimientos registrados</small></div><button class="btn btn-dark" onclick="details('Retiros','Los retiros se habilitarán cuando existan comisiones reales, verificadas y disponibles.')">Retiros</button></div><div class="panel"><b>Historial</b><div class="empty" style="margin-top:12px">Aún no tienes movimientos.</div></div><p class="notice">El saldo se actualizará únicamente con comisiones o pagos reales verificados. Esta versión no procesa dinero.</p></section>
 <section id="cuenta" class="page"><div class="eyebrow">Tu espacio</div><div class="section-head"><h2>Mi cuenta</h2></div><div class="panel" id="accountSummary"><b>Bienvenido a NOVA CLUB</b><p style="color:#777;font-size:13px">Crea tu cuenta para tener tu propio espacio en la plataforma.</p><button class="btn btn-champ" onclick="go('acceso');setAccessMode('register')">Crear cuenta</button> <button class="btn btn-dark" onclick="go('acceso');setAccessMode('login')">Iniciar sesión</button></div><div class="panel"><div class="task"><div class="task-icon">👤</div><div class="task-info"><b>Datos personales</b><small>Nombre, correo y teléfono</small></div><span>›</span></div><div class="task"><div class="task-icon">🔐</div><div class="task-info"><b>Seguridad</b><small>Contraseña y acceso</small></div><span>›</span></div><div class="task"><div class="task-icon">❔</div><div class="task-info"><b>Ayuda y soporte</b><small>Canales oficiales de atención</small></div><span>›</span></div></div></section>
-<section id="acceso" class="page"><div class="eyebrow">Únete a la comunidad</div><div class="section-head"><h2 id="accessTitle">Crear cuenta</h2></div><div class="panel"><div class="access-tabs"><button type="button" id="registerTab" class="access-tab selected" onclick="setAccessMode('register')">Registrarme</button><button type="button" id="loginTab" class="access-tab" onclick="setAccessMode('login')">Ya tengo cuenta</button></div><form id="registerForm" onsubmit="demoAuth(event,'register')"><label>Nombre completo</label><input required name="name" autocomplete="name" placeholder="Escribe tu nombre"><label>Correo electrónico</label><input required type="email" name="email" autocomplete="email" placeholder="tunombre@correo.com"><label>Número de teléfono</label><input required type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="Tu número de celular"><label>Contraseña</label><input required type="password" name="password" minlength="8" autocomplete="new-password" placeholder="Mínimo 8 caracteres"><label>Confirmar contraseña</label><input required type="password" name="confirm" minlength="8" autocomplete="new-password" placeholder="Repite tu contraseña"><button class="btn btn-champ form-submit" type="submit">Crear mi cuenta →</button></form><form id="loginForm" style="display:none" onsubmit="demoAuth(event,'login')"><label>Correo electrónico</label><input required type="email" name="email" autocomplete="email" placeholder="tunombre@correo.com"><label>Contraseña</label><input required type="password" name="password" autocomplete="current-password" placeholder="Tu contraseña"><button class="btn btn-dark form-submit" type="submit">Ingresar →</button></form><p class="notice">Esta es una vista de demostración. El registro y el acceso todavía no crean cuentas reales ni guardan contraseñas. Antes de abrirla al público conectaremos una autenticación segura y una base de datos.</p><div id="authMessage" class="auth-message" role="status" aria-live="polite"></div></div></section>
+<section id="acceso" class="page"><div class="eyebrow">Únete a la comunidad</div><div class="section-head"><h2 id="accessTitle">Crear cuenta</h2></div><div class="panel"><div class="access-tabs"><button type="button" id="registerTab" class="access-tab selected" onclick="setAccessMode('register')">Registrarme</button><button type="button" id="loginTab" class="access-tab" onclick="setAccessMode('login')">Ya tengo cuenta</button></div><form id="registerForm" onsubmit="demoAuth(event,'register')"><label>Nombre completo</label><input required name="name" autocomplete="name" placeholder="Escribe tu nombre"><label>Correo electrónico</label><input required type="email" name="email" autocomplete="email" placeholder="tunombre@correo.com"><label>Número de teléfono</label><input required type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="Tu número de celular"><label>Contraseña</label><input required type="password" name="password" minlength="8" autocomplete="new-password" placeholder="Mínimo 8 caracteres"><label>Confirmar contraseña</label><input required type="password" name="confirm" minlength="8" autocomplete="new-password" placeholder="Repite tu contraseña"><button class="btn btn-champ form-submit" type="submit">Crear mi cuenta →</button></form><form id="loginForm" style="display:none" onsubmit="demoAuth(event,'login')"><label>Correo electrónico</label><input required type="email" name="email" autocomplete="email" placeholder="tunombre@correo.com"><label>Contraseña</label><input required type="password" name="password" autocomplete="current-password" placeholder="Tu contraseña"><button class="btn btn-dark form-submit" type="submit">Ingresar →</button></form><p class="notice">El registro y el inicio de sesión se realizan de forma segura mediante Supabase. Es posible que debas confirmar tu correo antes de ingresar.</p><div id="authMessage" class="auth-message" role="status" aria-live="polite"></div></div></section>
 </main>
 <nav>
 <button class="active" data-page="inicio" onclick="go('inicio')"><b>⌂</b>Inicio</button>
@@ -88,6 +89,63 @@ function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle
 function details(title,txt){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=txt;document.getElementById('modal').classList.add('open')}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
 function setAccessMode(mode){const registering=mode==='register';document.getElementById('accessTitle').textContent=registering?'Crear cuenta':'Iniciar sesión';document.getElementById('registerForm').style.display=registering?'block':'none';document.getElementById('loginForm').style.display=registering?'none':'block';document.getElementById('registerTab').classList.toggle('selected',registering);document.getElementById('loginTab').classList.toggle('selected',!registering);document.getElementById('authMessage').textContent=''}
-function demoAuth(event,mode){event.preventDefault();const form=event.currentTarget;const data=new FormData(form);const msg=document.getElementById('authMessage');if(mode==='register'&&data.get('password')!==data.get('confirm')){msg.textContent='Las contraseñas no coinciden. Verifícalas e inténtalo de nuevo.';return;}msg.textContent=mode==='register'?'La pantalla de registro está lista. Para crear cuentas reales falta conectar la autenticación segura.':'La pantalla de inicio de sesión está lista. Para validar el acceso falta conectar la autenticación segura.';}
+// Conexión de NOVA CLUB con Supabase (clave publicable; nunca usar la clave secreta aquí)
+const SUPABASE_URL = 'https://ciinmjpehqwbnesisicc.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_g22NdcFpviHz9mRk6YazTA__Zugxp0l';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+async function demoAuth(event,mode){
+  event.preventDefault();
+  const form=event.currentTarget;
+  const data=new FormData(form);
+  const msg=document.getElementById('authMessage');
+  const submit=form.querySelector('button[type="submit"]');
+  const original=submit.textContent;
+  msg.textContent=''; submit.disabled=true; submit.textContent='Procesando…';
+  try {
+    const email=String(data.get('email')||'').trim().toLowerCase();
+    const password=String(data.get('password')||'');
+    if(mode==='register'){
+      if(password!==data.get('confirm')) throw new Error('Las contraseñas no coinciden.');
+      const {data:result,error}=await supabaseClient.auth.signUp({
+        email,password,
+        options:{data:{full_name:String(data.get('name')||'').trim(),phone:String(data.get('phone')||'').trim()}}
+      });
+      if(error) throw error;
+      msg.textContent=result.session
+        ? '¡Cuenta creada! Ya puedes ingresar a NOVA CLUB.'
+        : '¡Registro recibido! Revisa tu correo para confirmar la cuenta y luego inicia sesión.';
+      form.reset();
+    } else {
+      const {data:result,error}=await supabaseClient.auth.signInWithPassword({email,password});
+      if(error) throw error;
+      const {data:profile}=await supabaseClient.from('profiles').select('full_name,role').eq('id',result.user.id).maybeSingle();
+      const displayName=profile?.full_name || result.user.user_metadata?.full_name || email;
+      document.getElementById('accountSummary').innerHTML='';
+      const heading=document.createElement('b'); heading.textContent='Hola, '+displayName;
+      const paragraph=document.createElement('p'); paragraph.style.cssText='color:#777;font-size:13px'; paragraph.textContent=profile?.role==='admin'?'Sesión iniciada · Administradora de NOVA CLUB':'Sesión iniciada correctamente en NOVA CLUB';
+      const logout=document.createElement('button'); logout.className='btn btn-dark'; logout.textContent='Cerrar sesión'; logout.onclick=async()=>{await supabaseClient.auth.signOut();location.reload();};
+      const summary=document.getElementById('accountSummary'); summary.append(heading,paragraph,logout);
+      msg.textContent='¡Bienvenida! Tu sesión está activa.';
+      form.reset(); go('cuenta');
+    }
+  } catch(error) {
+    msg.textContent=error.message || 'No se pudo completar la operación. Inténtalo de nuevo.';
+  } finally { submit.disabled=false; submit.textContent=original; }
+}
+
+// Mantener la cuenta visible al recargar si existe una sesión activa
+(async()=>{
+  const {data:{session}}=await supabaseClient.auth.getSession();
+  if(!session) return;
+  const {data:profile}=await supabaseClient.from('profiles').select('full_name,role').eq('id',session.user.id).maybeSingle();
+  const name=profile?.full_name || session.user.user_metadata?.full_name || session.user.email;
+  const summary=document.getElementById('accountSummary');
+  summary.innerHTML='';
+  const heading=document.createElement('b'); heading.textContent='Hola, '+name;
+  const paragraph=document.createElement('p'); paragraph.style.cssText='color:#777;font-size:13px'; paragraph.textContent=profile?.role==='admin'?'Sesión activa · Administradora de NOVA CLUB':'Tu sesión está activa en NOVA CLUB';
+  const logout=document.createElement('button'); logout.className='btn btn-dark'; logout.textContent='Cerrar sesión'; logout.onclick=async()=>{await supabaseClient.auth.signOut();location.reload();};
+  summary.append(heading,paragraph,logout);
+})();
 </script>
 </body></html>
